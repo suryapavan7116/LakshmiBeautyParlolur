@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #333333;
+  background: #fafafa;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+::selection {
+  background: #f3c6c2;
+  color: #7a3e3e;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-[0.22em] text-roseGold;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold leading-tight text-burgundy sm:text-4xl lg:text-5xl;
+  }
+
+  .section-copy {
+    @apply max-w-2xl text-base leading-7 text-charcoal/70;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center rounded-full bg-burgundy px-6 py-3 text-sm font-bold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-[#673333] focus:outline-none focus:ring-4 focus:ring-blush/60;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center rounded-full border border-burgundy/20 bg-white/80 px-6 py-3 text-sm font-bold text-burgundy shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-roseGold hover:bg-white focus:outline-none focus:ring-4 focus:ring-blush/60;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.75s ease-out both;
+  }
+
+  .animate-soft-scale {
+    animation: softScale 0.8s ease-out both;
+  }
+}
